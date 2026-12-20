@@ -108,4 +108,23 @@ public class Variables {
         System.out.println("Simple Interest of "+P+" at rate of "+R+"% per year for "+T+" years is "+SI);
         System.out.println("Total Amount is "+TotalAmount);
     }
+
+    //Question8: Convert temperature from Celsius to Fahrenheit.
+    public void CelsiusToFahrenheit() {
+        System.out.print("Enter Temperature in Celsius: ");
+        double C = sc.nextDouble();
+        double F = (9*C/5)+32;
+        System.out.println("Temperature in Fahrenheit: "+F);
+    }
+
+    //Question9: Convert a given number of days into years, weeks and remaining days.
+    public void convertDays() {
+        System.out.print("Enter Days: ");
+        int days = sc.nextInt();
+        int years = days/365;
+        int remaining = days%365;
+        int weeks = remaining/7;
+        int RemainingDays = remaining%7;
+        System.out.println(days+" days = "+years+" years, "+weeks+" weeks, "+RemainingDays+" days.");
+    }
 }
