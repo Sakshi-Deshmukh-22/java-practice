@@ -1,6 +1,6 @@
 package basics;
 
-import java.util.*;
+import java.util.Scanner;
 
 public class Variables {
     static Scanner sc = new Scanner(System.in);
@@ -10,20 +10,20 @@ public class Variables {
     public void personalInfo()
     {
         System.out.print("Enter Your Name: ");
-        String Name = sc.nextLine();
+        String name = sc.nextLine();
         System.out.print("Enter Your Age: ");
-        int Age = sc.nextInt();
+        int age = sc.nextInt();
         System.out.print("Enter Your Height(in cm): ");
-        int Height = sc.nextInt();
+        int height = sc.nextInt();
         sc.nextLine();
         System.out.print("Enter Profession: ");
-        String Profession = sc.nextLine();
+        String profession = sc.nextLine();
         System.out.println();
         System.out.println("------Personal Information------");
-        System.out.println("Name: "+Name);
-        System.out.println("Age: "+Age+" Kg");
-        System.out.println("Height: "+Height+" cm");
-        System.out.println("Profession: "+Profession);
+        System.out.println("Name: "+name);
+        System.out.println("Age: "+age+" years");
+        System.out.println("Height: "+height+" cm");
+        System.out.println("Profession: "+profession);
     }
     
     //Question2: Store the marks of five subjects and calculate total marks and average.
@@ -34,21 +34,26 @@ public class Variables {
         int s3 = sc.nextInt();
         int s4 = sc.nextInt();
         int s5 = sc.nextInt();
-        int TotalMarks = s1+s2+s3+s4+s5;
-        double Average = TotalMarks/5.0;
+        int totalMarks = s1+s2+s3+s4+s5;
+        double average = totalMarks/5.0;
         System.out.println();
-        System.out.println("Total Marks: "+TotalMarks);
-        System.out.println("Average: "+Average);
+        System.out.println("Total Marks: "+totalMarks);
+        System.out.println("Average: "+average);
     }
 
     //Question3: Store the length and breadth of a rectangle. Calculate its area and perimeter.
     public void rectangle() {
         System.out.print("Enter Length Of Rectangle: ");
-        int length = sc.nextInt();
+        double length = sc.nextDouble();
         System.out.print("Enter Breadth Of Rectangle: ");
-        int breadth = sc.nextInt();
-        int area  = length*breadth;
-        int perimeter = 2*(length+breadth);
+        double breadth = sc.nextDouble();
+        if(length<0||breadth<0)
+        {
+            System.out.println("Enter Valid Input.");
+            return;
+        }
+        double area  = length*breadth;
+        double perimeter = 2*(length+breadth);
         System.out.println("Area = "+area+" sq.units");
         System.out.println("Perimeter = "+perimeter+" units");
     }
@@ -57,6 +62,11 @@ public class Variables {
     public void circle() {
         System.out.print("Enter Radius Of Circle: ");
         double radius = sc.nextDouble();
+        if(radius<0)
+        {
+            System.out.println("Enter Valid Input.");
+            return;
+        }
         double area = PI*radius*radius;
         double circumference = 2*PI*radius;
         System.out.println("area = "+area+" sq.units");
@@ -75,7 +85,7 @@ public class Variables {
         a=b;
         b=c;
         System.out.println();
-        System.out.println("------Before Swap------");
+        System.out.println("------After Swap------");
         System.out.println("a = "+a+"\tb = "+b);
         }
 
@@ -87,30 +97,30 @@ public class Variables {
         System.out.println();
         System.out.println("------Before Swap------");
         System.out.println("a = "+a+"\tb = "+b);
-        a=a+b;
-        b=a-b;
-        a=a-b;
+        a = a ^ b;
+        b = a ^ b;
+        a = a ^ b;
         System.out.println();
-        System.out.println("------Before Swap------");
+        System.out.println("------After Swap------");
         System.out.println("a = "+a+"\tb = "+b);
     }
 
     //Question7: Calculate simple interest using principal, rate and time.
     public void simpleInterest() {
         System.out.print("Enter Principle Amount to calculate Simple Interest: ");
-        double P = sc.nextDouble();
+        double principal = sc.nextDouble();
         System.out.print("Enter Rate Of Interest: ");
-        double R = sc.nextDouble();
+        double rate = sc.nextDouble();
         System.out.print("Enter time in years: ");
-        double T = sc.nextDouble();
-        double SI = P*R*T/100;
-        double TotalAmount = P+SI;
-        System.out.println("Simple Interest of "+P+" at rate of "+R+"% per year for "+T+" years is "+SI);
-        System.out.println("Total Amount is "+TotalAmount);
+        double time = sc.nextDouble();
+        double simpleInterest = principal*rate*time/100;
+        double totalAmount = principal + simpleInterest;
+        System.out.println("Simple Interest of "+principal+" at rate of "+rate+"% per year for "+time+" years is "+simpleInterest);
+        System.out.println("Total Amount is "+totalAmount);
     }
 
     //Question8: Convert temperature from Celsius to Fahrenheit.
-    public void CelsiusToFahrenheit() {
+    public void celsiusToFahrenheit() {
         System.out.print("Enter Temperature in Celsius: ");
         double C = sc.nextDouble();
         double F = (9*C/5)+32;
@@ -121,10 +131,32 @@ public class Variables {
     public void convertDays() {
         System.out.print("Enter Days: ");
         int days = sc.nextInt();
+        if(days<0)
+        {
+            System.out.println("Enter Valid Input.");
+            return;
+        }
         int years = days/365;
         int remaining = days%365;
         int weeks = remaining/7;
-        int RemainingDays = remaining%7;
-        System.out.println(days+" days = "+years+" years, "+weeks+" weeks, "+RemainingDays+" days.");
+        int remainingDays = remaining%7;
+        System.out.println(days+" days = "+years+" years, "+weeks+" weeks, "+remainingDays+" days.");
+    }
+
+    //Question10: Demonstrate implicit and explicit type casting with suitable examples.
+    public void typeCasting() {
+        //implicit
+        int a = 10;
+        long a1 = a;
+        double a2 = a;
+        System.out.println("Implicit type casting:");
+        System.out.println("original int a = "+a+" \nlong a1 = "+a1+" \tdouble a2 = "+a2);
+        //explicit
+        double b = 10.5;
+        int b1 = (int) b;
+        long c = 246541;
+        int c1 = (int) c;
+        System.out.println("Explicit type casting:");
+        System.out.println("original double b = "+b+" \tint b1 = "+b1+" \noriginal long c = "+c+" \tint c1 = "+c1);
     }
 }

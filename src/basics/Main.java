@@ -5,7 +5,8 @@ package basics;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to GitHub");
-        Variables v = new Variables();
-        v.convertDays();
+        //Variables v = new Variables();
+        Operators o = new Operators();
+        o.extractLast4Bits();
     }
 }
