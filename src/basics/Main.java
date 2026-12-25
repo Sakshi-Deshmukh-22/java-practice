@@ -8,6 +8,6 @@ public class Main {
         //Variables v = new Variables();
         //Operators o = new Operators();
         ConditionalPrograms c = new ConditionalPrograms();
-        c.incomeTax();
+        c.isTriangleIfSoType();
     }
 }

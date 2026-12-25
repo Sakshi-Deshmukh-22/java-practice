@@ -6,7 +6,7 @@ public class ConditionalPrograms {
     static Scanner sc = new Scanner(System.in);
 
     //Question1 :Check whether a number is positive, negative or zero.
-    public void numCheck() {
+    public void numCheckSign() {
         System.out.print("Enter a Number: ");
         int n = sc.nextInt();
         if (n>0) 
@@ -87,7 +87,7 @@ public class ConditionalPrograms {
     public void vowelOrConsonant() {
         System.out.print("Enter Any letter in English Alphabet: ");
         char ch = sc.next().charAt(0);
-        if((ch>=65&&ch<=90)||(ch>=97&&ch<=122))
+        if((ch>='A'&&ch<='Z')||(ch>='a'&&ch<='z'))
         {
             if(ch=='a'||ch=='A'||ch=='E'||ch=='e'||ch=='i'||ch=='I'||ch=='o'||ch=='O'||ch=='u'||ch=='U')
             {
@@ -106,17 +106,17 @@ public class ConditionalPrograms {
 
     //Question7 :Check whether a character is uppercase, lowercase, a digit or a special character.
     public void charType() {
-        System.out.print("Enter Any letter in English Alphabet: ");
+        System.out.print("Enter Any Character: ");
         char ch = sc.next().charAt(0);
-        if(ch>=65&&ch<=90)
+        if(ch>='A'&&ch<='Z')
         {
             System.out.println(ch+" is Uppercase Character");
         }
-        else if((ch>=97&&ch<=122))
+        else if((ch>='a'&&ch<='z'))
         {
             System.out.println(ch+" is lowercase Character");
         }
-        else if(ch>=48&&ch<=57)
+        else if(ch>'0'&&ch<='9')
         {
             System.out.println(ch+" is Digit");
         }
@@ -268,7 +268,7 @@ public class ConditionalPrograms {
         if (!((a+b<=c)||(a+c<=b)||(b+c<=a))) {
             System.out.println("These Sides Form A Valid Triangle.");
         } else {
-            System.out.println("These Sides Does Not form A Valid Triangle.");
+            System.out.println("These Sides Do Not form A Valid Triangle.");
         }
     }
     
@@ -284,7 +284,7 @@ public class ConditionalPrograms {
         }
         if((a+b<=c)||(a+c<=b)||(b+c<=a))
         {
-            System.out.println("These Sides Does Not form A Valid Triangle.");
+            System.out.println("These Sides Do Not form A Valid Triangle.");
             return;
         }
         else if((a==b)&&(a==c))
@@ -306,7 +306,7 @@ public class ConditionalPrograms {
         
 		int op=0;
 		while(op!=5) {
-            System.out.print("\n1. Addition\n2. Subtraction\n3. Multiplicatin\n4. Division\n5. Exit\nChoose Option: ");
+            System.out.print("\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n5. Exit\nChoose Option: ");
 			op=sc.nextInt();
             if (op==5) {
                 System.out.println("Exit From Loop\n");
@@ -585,4 +585,169 @@ public class ConditionalPrograms {
         }
         System.out.println("Income tax is Rs. "+tax);
     }
+
+    //Question20 :Find the second-largest distinct value among three integers, hndling duplicates.
+    public void secondLargestNumber() {
+        System.out.print("Enter 3 Numbers: ");
+        int n1 = sc.nextInt();
+        int n2 = sc.nextInt();
+        int n3 = sc.nextInt();
+        if(n1==n2&&n1==n3)
+        {
+            System.out.println("All Values Are Same No Second largest Distinct Value Exist.");
+            return;
+        }
+        int secondLargest;
+        if(n1==n2)
+        {
+            secondLargest = Math.min(n1,n3);
+        }
+        else if(n1==n3)
+        {
+            secondLargest = Math.min(n1,n2);
+        }
+        else if(n2==n3)
+        {
+            secondLargest = Math.min(n1,n2);
+        }
+        else 
+        {
+            if((n1>n2)&&(n1>n3))
+            {
+                secondLargest = Math.max(n2,n3);
+            }
+            else if(n2>n3)
+            {
+                secondLargest = Math.max(n1,n3);
+            }
+            else 
+            {
+                secondLargest = Math.max(n1,n2);
+            }
+        }
+        System.out.println("Second largest Distinct Value is "+secondLargest);
+    }
+
+    //Question21 :Validate a complete date given day, month and year.
+    public void dateValidation() {
+        System.out.print("Enter Day : ");
+        int day = sc.nextInt();
+        if(day<1||day>31)
+        {
+            System.out.println("Enter Valid Day");
+            return;
+        }
+        System.out.print("Enter Month : ");
+        int month = sc.nextInt();
+        if((month<1||month>12))
+        {
+            System.out.println("Enter Valid Month Number");
+            return;
+        }
+        System.out.print("Enter Year : ");
+        int year = sc.nextInt();
+        if(year<=0)
+        {
+            System.out.println("Enter Valid Year");
+            return;
+        }
+        boolean leap = false;
+        if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0))
+        {
+            leap = true;
+        }
+        if((month%2!=0&&month<8)||(month%2==0&&month>7))
+        {
+            System.out.println("Date Is Valid.");
+        }
+        else if(month==2)
+        {
+            if(leap&&day<=29)
+            {
+                System.out.println("Date Is Valid.");
+            }
+            else if(day<=28)
+            {
+                System.out.println("Date Is Valid.");
+            }
+            else 
+            {
+                System.out.println("Date Is Invalid.");
+            }
+        }
+        else if(day<=30)
+        {
+            System.out.println("Date Is Valid.");
+        }
+        else 
+        {
+            System.out.println("Date Is Invalid.");
+        }
+    }
+
+    //Question22 :Classify the roots of a quadratic equation, including the case where it isn't actually quadratic.
+    public void rootsOfQuadraticEquation() {
+        System.out.print("Enter Coefficients a, b & c Of Quadratic Equation: ");
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+        if (a==0) {
+            System.out.println("This is not quadratic equation because a cannot be 0");
+            return;
+        }
+        double d = (b*b)-(4*a*c);
+        if(d>0)
+        {
+            System.out.println("Roots are real and distinct.");
+            double r1 = (-b+Math.sqrt(d))/(2*a);
+            double r2 = (-b-Math.sqrt(d))/(2*a);
+            System.out.println("Root 1 = "+r1+"\nRoot 2 = "+r2);
+        }
+        else if(d==0)
+        {
+            System.out.println("Roots are real and equal.");
+            double r1 = (-b)/(2*a);
+            System.out.println("Root 1 = Root 2 = "+r1);
+        }
+        else 
+        {
+            System.out.println("Roots are not real.");
+        }
+    }
+
+    //Question23 :Accept three angles and determine whether they form a triangle and, if so, classify it by angles.
+    public void isTriangleIfSoType() {
+        System.out.print("Enter 3 angles of triangle : ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        if (a<=0||b<=0||c<=0) {
+            System.out.println("Enter Valid Angles only.");
+            return;
+        }
+        if(a+b+c==180)
+        {
+            System.out.println("Given Angles Form A Triangle.");
+            if(a==90||b==90||c==90)
+            {
+                System.out.println("Type : Right Angle Triangle");
+            }
+            else if(a>90||b>90||c>90)
+            {
+                System.out.println("Type : Obtuse Angle Triangle");
+            }
+            else 
+            {
+                System.out.println("Type : Acute Angle Triangle");
+            }
+        }
+        else 
+        {
+            System.out.println("Given Angles Do Not Form A Triangle.");
+        }
+    }
+
+    //Question24 :
+
+    //Question25 :
 }
