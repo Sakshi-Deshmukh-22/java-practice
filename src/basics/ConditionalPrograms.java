@@ -746,8 +746,4 @@ public class ConditionalPrograms {
             System.out.println("Given Angles Do Not Form A Triangle.");
         }
     }
-
-    //Question24 :
-
-    //Question25 :
 }
