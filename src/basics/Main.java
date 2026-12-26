@@ -7,7 +7,9 @@ public class Main {
         System.out.println("Welcome to GitHub");
         //Variables v = new Variables();
         //Operators o = new Operators();
-        ConditionalPrograms c = new ConditionalPrograms();
-        c.isTriangleIfSoType();
+        //ConditionalPrograms c = new ConditionalPrograms();
+        LoopPrograms l = new LoopPrograms();
+        l.multiplicationTableUptoLimit();
+
     }
 }
